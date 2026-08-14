@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skyline — Weather, Right Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated horizon: sun/moon arc + drifting clouds, reacts to time & weather -->
+  <div class="sky" id="sky">
+    <div class="celestial" id="celestial"></div>
+    <div class="clouds" id="clouds"></div>
+    <div class="rain" id="rain"></div>
+  </div>
+
+  <main class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◔</span>
+        <span class="brand-name">Skyline</span>
+      </div>
+      <div class="controls">
+        <button class="unit-toggle" id="unitToggle" aria-label="Toggle Celsius / Fahrenheit">°C</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </header>
+
+    <section class="search-zone">
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <input type="text" id="cityInput" name="city-search-field" placeholder="Search a city — e.g. Jaipur, Tokyo, Lagos" aria-label="City name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <button class="locate-btn" id="locateBtn">📍 Use my location</button>
+
+      <div class="recent" id="recent" aria-label="Recently searched cities"></div>
+    </section>
+
+    <section class="status" id="status" hidden></section>
+
+    <section class="now-card" id="nowCard" hidden>
+      <div class="now-main">
+        <div class="now-left">
+          <p class="place" id="place">—</p>
+          <p class="datetime" id="datetime">—</p>
+          <div class="condition-row">
+            <span class="condition-icon" id="conditionIcon">☀️</span>
+            <p class="condition" id="condition">—</p>
+          </div>
+        </div>
+        <div class="now-right">
+          <p class="temp" id="temp">—°</p>
+          <p class="feels" id="feels">Feels like —°</p>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail">
+          <span class="detail-icon">💧</span>
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">—</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">💨</span>
+          <span class="detail-label">Wind</span>
+          <span class="detail-value" id="wind">—</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">🌡️</span>
+          <span class="detail-label">Pressure</span>
+          <span class="detail-value" id="pressure">—</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">👁️</span>
+          <span class="detail-label">Visibility</span>
+          <span class="detail-value" id="visibility">—</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">🌅</span>
+          <span class="detail-label">Sunrise</span>
+          <span class="detail-value" id="sunrise">—</span>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">🌇</span>
+          <span class="detail-label">Sunset</span>
+          <span class="detail-value" id="sunset">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast" id="forecastSection" hidden>
+      <h2>Next 5 Days</h2>
+      <div class="forecast-row" id="forecastRow"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Weather data by OpenWeatherMap · Built by <span id="footerName">you</span> for internship submission</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
